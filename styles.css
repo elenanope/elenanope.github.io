@@ -1,0 +1,211 @@
+/*
+ADD DARK MODE
+ADD LANGUAGES
+*/
+
+:root{
+    --color-primary: #1a221b;
+    --color-secondary: #205249;
+    --color-tertiary: #444d60;
+    --color-tetrary: #c5cbb0;
+    --color-background: #af4937;
+    --color-accent: rgb(218, 136, 43);
+    --spring-default: linear(0, 0.0298, 0.1104, 0.2284, 0.3703, 0.5237, 0.6779, 0.8238, 0.9543, 1.0647, 1.1521, 1.2154, 1.2552, 1.2733, 1.2725, 1.2561, 1.2277, 1.1912, 1.15, 1.1073, 1.0659, 1.0279, 0.995, 0.968, 0.9477, 0.9339, 0.9263, 0.9244, 0.9271, 0.9336, 0.9427, 0.9536, 0.9653, 0.9769, 0.9878, 0.9976, 1.0057, 1.0121, 1.0167, 1.0195, 1.0207, 1.0205, 1.0192, 1.017, 1.0141, 1.011, 1.0078, 1.0047, 1.0018, 0.9994, 0.9974, 0.9959, 0.9949, 0.9944, 0.9943, 0.9945, 0.995, 0.9958, 0.9966, 0.9975, 0.9983, 0.9992, 0.9999, 1.0005, 1.001, 1.0013, 1.0015, 1.0016, 1.0015, 1.0014, 1.0013, 1.001, 1.0008, 1.0006, 1.0003, 1.0001, 0.9999, 0.9998, 0.9997, 0.9996, 0.9996, 0.9996, 0.9996, 0.9996, 0.9997, 0.9997, 0.9998, 0.9999, 0.9999, 1, 1, 1.0001, 1.0001, 1.0001, 1.0001, 1.0001, 1.0001, 1.0001, 1.0001, 1.0001, 1)
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+}
+
+body{
+    font-family: 'Lucida Console', monospace;
+    line-height: 2rem;
+    background-color: var(--color-background);
+    color: var(--color-secondary);
+}
+
+main{/*checkear: al hacerse pequeño se quita el borde*/
+    align-self: center;
+    max-width: 80rem;
+    width: auto;
+    background-color: rgb(189, 168, 168);
+    border-radius: 2rem;
+    margin: 4rem;
+    padding: 2rem 4rem;
+}
+
+aside{
+    align-self: left;
+    max-width: 15rem;
+    width: auto;
+    background-color: rgb(189, 168, 168);
+    border-radius: 2rem;
+    margin: 4rem;
+    padding: 1rem 2rem;
+}
+
+.aside-container{
+    max-width: 13rem;
+    background-color: var(--color-tetrary);
+    border-radius: 2rem;
+    margin: 0.5rem;
+    padding: 1rem 2rem;
+}
+
+.side-tabs{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.side-tabs main{/*hacer que esté en el centro de lo que queda*/
+    align-self: flex-start;
+    justify-self: center;
+    max-width: 40rem;
+}
+
+div{
+    margin-block: 3rem;
+}
+
+.container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    min-height: 100vh;
+}
+
+input[type="button"]{
+    font-family:'Lucida Sans Unicode', monospace;
+    color: var(--color-tetrary);
+    background-color: var(--color-tertiary);
+    border-style: none;
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    margin-block: 1rem;
+
+    transition: transform 0.5s var(--spring-default), scale 0.5s var(--spring-default), background-color 0.1s ease-in;
+}
+
+input[type="button"]:hover{
+    transform: rotateZ(-2.5deg);
+    scale: 1.15;
+    background-color: var(--color-accent);
+}
+
+nav{
+    height: 10rem;
+}
+
+#footer{
+    margin-top: auto;
+    align-items: end;
+    display: flex;   
+}
+
+nav, #footer{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 2rem;
+    padding-block:  4rem auto;
+    background-color: var(--color-background);
+    box-shadow: rgba(17, 12, 46, 0.15) 0px 16px 100px 16px;
+}
+
+.presentation-text{
+    padding: 2rem 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1{
+    margin-block: 1rem;
+}
+
+h1, h2{
+    font-family:'Lucida Sans Unicode', monospace;
+    color: var(--color-primary);
+}
+
+ul{
+    display: flex;
+    flex-direction: column;
+    list-style-type: circle;
+    list-style-position: inside;
+    color: var(--color-tetrary);
+}
+aside ul{
+    color: var(--color-background);
+}
+
+li{
+    margin-block: 0.1rem;
+    line-height: normal;
+}
+
+.page-guide{
+    align-items: flex-end;
+    list-style-type: none;
+}
+
+a{
+    color: inherit;
+    text-decoration: 2px transparent underline wavy;
+    transition: text-decoration 0.2s;
+}
+
+a:hover{
+    text-decoration-color: var(--color-tertiary);
+}
+
+img{
+    border-radius: 4rem;
+    margin: 2rem;
+    box-shadow: 0px 0px 70px 10px rgba(0, 0, 0, 0.5);
+
+    transition: transform 0.5s var(--spring-default), scale 0.5s var(--spring-default), box-shadow 0.3s ease;
+}
+
+img:hover{
+    transform: rotateZ(-15deg);
+    scale: 1.05;
+    box-shadow: 0px 0px 70px 10px rgba(0, 0, 0, 0.3);
+}
+main a{
+    text-decoration: 2px solid underline wavy;
+    text-decoration-color: var(--color-secondary);
+}
+main a:hover{
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+}
+
+.right-side{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+mark{/*como puedo hacer un componente así*/
+    background: none;
+    color: var(--color-accent);
+}
+
+.header-profile{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.header-profile img:hover{/*añadir otro que cuando hagas click se quede la otra imagen hasta que vuelvas a clickar*/
+    /*rotar en y, cuando esté en el 50% de la anim cambiar el sprite*/
+}
+
+.mascot-image{
+    margin-bottom: 2rem;
+}
