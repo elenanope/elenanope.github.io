@@ -11,13 +11,28 @@
 <body>
     <div class="container">
         <header id="header"></header>
-        <div class="side-tabs">
-            <main>
-                <h1>site under construction</h1>
-                <p>you can follow me on <a href="https://elenanope.itch.io/" target="_blank">itch.io</a> in the meantime</p>
-                <p>or contact me through <a href="https://www.instagram.com/elenanope/" target="_blank">instagram</a></p>
-            </main>
-        </div>
+        <main>
+            <h1>site under construction</h1>
+
+            <div class="contact-container">
+                <form action="https://api.web3forms.com/submit" method="POST" class="contact-left">
+                    <div class="contact-left-title">
+                        <h2>Get in touch</h2>
+                        <hr>
+                    </div>
+                    <input type="hidden" name="access_key" value="06b13924-b9b7-46d2-a74d-9bcb0cdf0fb4">
+                    <input type="text" name="name" placeholder="your name" class="contact-inputs" required>
+                    <input type="email" name="email" placeholder="your email" class="contact-inputs" required>
+                    <textarea name="message" placeholder="your message" class="contact-inputs" required></textarea>
+                    <button type="submit">submit</button>
+                </form>
+            </div>
+
+            <div action="" class="contact-right"></div>
+
+            <p>you can follow me on <a href="https://elenanope.itch.io/" target="_blank">itch.io</a> in the meantime</p>
+            <p>or contact me through <a href="https://www.instagram.com/elenanope/" target="_blank">instagram</a></p>
+        </main>
         <footer id="footer"></footer>
     </div>
     <script src="./headerFooter.js"></script>
