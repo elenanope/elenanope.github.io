@@ -75,7 +75,7 @@ div {
 .container {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-self: center;
     margin: 0;
     min-height: 100vh;
@@ -93,12 +93,6 @@ input[type="button"] {
     transition: transform 0.5s var(--spring-default), scale 0.5s var(--spring-default), background-color 0.1s ease-in;
 }
 
-input[type="button"]:hover {
-    transform: rotateZ(-2.5deg);
-    scale: 1.15;
-    background-color: var(--color-accent);
-}
-
 nav {
     height: 5rem;
     display: flex;
@@ -112,7 +106,7 @@ nav,
     padding-inline: 1rem;
     padding-block: 1rem;
     background-color: var(--color-background);
-    box-shadow: rgba(17, 12, 46, 0.15) 0px 16px 100px 16px;
+    box-shadow: rgba(22, 14, 69, 0.4) 0px 16px 100px 16px;
 }
 
 #footer {
@@ -125,7 +119,7 @@ nav,
     margin-block: 1rem;
 }
 
-#footer div h1{
+#footer div h1 {
     margin-top: 0;
 }
 
@@ -156,6 +150,7 @@ ul {
     flex-direction: column;
     list-style-type: circle;
     list-style-position: inside;
+    text-decoration: underline;
     color: var(--color-tetrary);
 }
 
@@ -169,10 +164,12 @@ li {
 }
 
 .page-guide {
+    font-family: var(--font-title);
+    display: flex;
+    flex-direction: row;
+    gap: 0.8rem;
     align-items: flex-end;
     list-style-type: none;
-    visibility: collapse;
-    /* ??? */
 }
 
 a {
@@ -191,12 +188,6 @@ img {
     box-shadow: 0px 0px 70px 10px rgba(0, 0, 0, 0.5);
 
     transition: transform 0.5s var(--spring-default), scale 0.5s var(--spring-default), box-shadow 0.3s ease;
-}
-
-img:hover {
-    transform: rotateZ(-15deg);
-    scale: 1.05;
-    box-shadow: 0px 0px 70px 10px rgba(0, 0, 0, 0.3);
 }
 
 main a {
@@ -229,18 +220,107 @@ mark {
     align-items: center;
 }
 
-.header-profile img {
+.header-icon {
     margin: 0.2rem 0.8rem 0.2rem 0.2rem;
     box-shadow: none;
-}
-
-.header-profile img:hover {
-    /*añadir otro que cuando hagas click se quede la otra imagen hasta que vuelvas a clickar*/
-    /*rotar en y, cuando esté en el 50% de la anim cambiar el sprite*/
+    transition: transform 0.6s;
 }
 
 .mascot-image {
     margin-bottom: 2rem;
+}
+
+.hideOnMobile {
+    display: none;
+}
+
+.icon {
+    margin: 0;
+    position: relative;
+    top: 8px;
+    box-shadow: none;
+}
+
+.icon:hover {
+    transform: initial;
+    scale: initial;
+    box-shadow: initial;
+}
+
+.menu-button {
+    margin: 0rem 1rem 0.5rem 0rem;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 160px;
+    display: none;
+    flex-direction: column;
+    padding-block: 2rem;
+    z-index: 999;
+    box-shadow: -10px 0 10px 100vw rgba(0, 0, 0, 0.4);
+    background-color: var(--color-tertiary);
+    list-style: none;
+    text-decoration: none;
+}
+
+.sidebar li:hover:not(:first-child) {
+    background-color: var(--color-primary);
+}
+
+.sidebar li:first-child {
+    align-self: flex-end;
+    padding: 0rem 2rem 1rem;
+}
+
+.sidebar a {
+    display: block;
+    padding: 1rem 2rem;
+}
+
+/*flip image https://www.geeksforgeeks.org/css/how-to-create-a-3d-flip-box-with-css/ */
+.header-icon {
+    width: 70px;
+    height: 70px;
+    margin-top: auto;
+    margin-left: auto;
+    perspective: 1000px;
+}
+
+.inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 1s;
+    transform-style: preserve-3d;
+}
+
+/* For positioning the front-side and back-side elements */
+.icon-cartoon,
+.icon-realistic {
+    margin: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    box-shadow: none;
+    backface-visibility: hidden;
+}
+
+.icon-cartoon:hover {
+    transform: none;
+}
+
+.icon-realistic {
+    transform: rotateY(180deg);
+}
+
+.header-icon img:hover {
+    box-shadow: none;
+    scale: initial;
 }
 
 .contact-container {
@@ -300,12 +380,6 @@ mark {
     transition: transform 0.5s var(--spring-default), scale 0.5s var(--spring-default), background-color 0.1s ease-in;
 }
 
-.contact-left button:hover {
-    transform: rotateZ(-2.5deg);
-    scale: 1.15;
-    background: var(--color-accent);
-}
-
 .contact-left-title {
     margin-top: 0;
     margin-bottom: 1rem;
@@ -324,7 +398,16 @@ mark {
     border-radius: 1rem;
 }
 
+
 @media (min-width: 800px) {
+
+    .hideOnMobile {
+        display: contents;
+    }
+
+    .menu-button {
+        display: none;
+    }
 
     main {
         /*checkear: al hacerse pequeño se quita el borde*/
@@ -373,11 +456,7 @@ mark {
     }
 
     nav {
-        height: 8rem;
-    }
-
-    .page-guide {
-        visibility: visible;
+        height: 6rem;
     }
 
     .presentation-text {
@@ -390,5 +469,35 @@ mark {
     .right-side {
         align-items: flex-end;
         text-align: right;
+    }
+
+    input[type="button"]:hover {
+        transform: rotateZ(-2.5deg);
+        scale: 1.15;
+        background-color: var(--color-accent);
+    }
+/*flip image
+    .header-icon:hover .inner {
+        transform: rotateY(180deg);
+    }
+
+    .icon-realistic:hover {
+        transform: rotateY(180deg);
+    }*/
+
+    img:hover {
+        transform: rotateZ(-15deg);
+        scale: 1.05;
+        box-shadow: 0px 0px 70px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .contact-left button:hover {
+        transform: rotateZ(-2.5deg);
+        scale: 1.15;
+        background: var(--color-accent);
+    }
+
+    ul {
+        text-decoration: none;
     }
 }

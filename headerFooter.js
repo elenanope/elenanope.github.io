@@ -4,10 +4,25 @@ window.addEventListener('load', function () {
     header.innerHTML = `
     <nav>
         <div class="header-profile">
-            <img src="./assets/plantMascot.png" height="70">
+            <section class="header-icon">
+                <section class="inner">
+                    <img class="icon-cartoon" src="./assets/plantMascot.png" height="70" alt="cartoon portrait of elenanope">
+                    <img class="icon-realistic" src="./assets/welcomeIcon.png" height="70" alt="photo of elenanope">
+                </section>
+            </section>
             <h1>elenanope</h1>
         </div>
         <ul class='page-guide'>
+            <li class="hideOnMobile"><a href="./index.html">home</a></li>
+            <li class="hideOnMobile"><a href="./arcade.html">arcade</a></li>
+            <li class="hideOnMobile"><a href="./ocean.html">ocean</a></li>
+            <li class="hideOnMobile"><a href="./projects.html">projects</a></li>
+            <li class="hideOnMobile"><a href="./blog.html">blog</a></li>
+            <li class="hideOnMobile"><a href="./contact.html">contact</a></li>
+            <li class="menu-button" onclick="showSidebar()"><img class="icon" src="./assets/icon_menu.svg" alt="open menu button" width=35></li>
+        </ul>
+        <ul class='sidebar'>
+            <li onclick="hideSidebar()"><img class="icon" src="./assets/icon_close.svg" alt="close menu button" width=35></li>
             <li><a href="./index.html">home</a></li>
             <li><a href="./arcade.html">arcade</a></li>
             <li><a href="./ocean.html">ocean</a></li>
