@@ -3,7 +3,9 @@ ADD DARK MODE
 ADD LANGUAGES
 */
 
-:root{
+:root {
+    --font-title: 'Lucida Sans Unicode', monospace;
+    --font-secondary: 'Lucida Console', monospace;
     --color-primary: #1a221b;
     --color-secondary: #276a5e;
     --color-tertiary: #444d60;
@@ -14,30 +16,28 @@ ADD LANGUAGES
     --spring-default: linear(0, 0.0298, 0.1104, 0.2284, 0.3703, 0.5237, 0.6779, 0.8238, 0.9543, 1.0647, 1.1521, 1.2154, 1.2552, 1.2733, 1.2725, 1.2561, 1.2277, 1.1912, 1.15, 1.1073, 1.0659, 1.0279, 0.995, 0.968, 0.9477, 0.9339, 0.9263, 0.9244, 0.9271, 0.9336, 0.9427, 0.9536, 0.9653, 0.9769, 0.9878, 0.9976, 1.0057, 1.0121, 1.0167, 1.0195, 1.0207, 1.0205, 1.0192, 1.017, 1.0141, 1.011, 1.0078, 1.0047, 1.0018, 0.9994, 0.9974, 0.9959, 0.9949, 0.9944, 0.9943, 0.9945, 0.995, 0.9958, 0.9966, 0.9975, 0.9983, 0.9992, 0.9999, 1.0005, 1.001, 1.0013, 1.0015, 1.0016, 1.0015, 1.0014, 1.0013, 1.001, 1.0008, 1.0006, 1.0003, 1.0001, 0.9999, 0.9998, 0.9997, 0.9996, 0.9996, 0.9996, 0.9996, 0.9996, 0.9997, 0.9997, 0.9998, 0.9999, 0.9999, 1, 1, 1.0001, 1.0001, 1.0001, 1.0001, 1.0001, 1.0001, 1.0001, 1.0001, 1.0001, 1)
 }
 
-*{
+* {
     padding: 0;
     margin: 0;
     text-decoration: none;
+    font-family: var(--font-secondary);
 }
 
-body{
-    font-family: 'Lucida Console', monospace;
+body {
     line-height: 2rem;
     background-color: var(--color-background);
     color: var(--color-secondary);
 }
 
-main{/*checkear: al hacerse pequeño se quita el borde*/
-    align-self: center;
+main {
+    /*checkear: al hacerse pequeño se quita el borde*/
     max-width: 80rem;
     width: auto;
     background-color: var(--color-inside-background);
-    border-radius: 2rem;
-    margin: 4rem;
-    padding: 2rem 4rem;
+    padding: 1rem;
 }
 
-aside{
+aside {
     align-self: left;
     max-width: 15rem;
     width: auto;
@@ -47,7 +47,7 @@ aside{
     padding: 1rem 2rem;
 }
 
-.aside-container{
+.aside-container {
     max-width: 13rem;
     background-color: var(--color-tetrary);
     border-radius: 2rem;
@@ -55,163 +55,275 @@ aside{
     padding: 1rem 2rem;
 }
 
-.side-tabs{
+.side-tabs {
     display: flex;
     flex-direction: row;
     justify-content: center;
 }
 
-.side-tabs main{/*hacer que esté en el centro de lo que queda*/
+.side-tabs main {
+    /*hacer que esté en el centro de lo que queda*/
     align-self: flex-start;
     justify-self: center;
     max-width: 40rem;
 }
 
-div{
+div {
     margin-block: 3rem;
 }
 
-.container{
+.container {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
+    align-self: center;
     margin: 0;
     min-height: 100vh;
 }
 
-input[type="button"]{
-    font-family:'Lucida Sans Unicode', monospace;
+input[type="button"] {
+    /*font-family: var(--font-title);*/
     color: var(--color-tetrary);
     background-color: var(--color-tertiary);
     border-style: none;
-    padding: 0.4rem 0.6rem;
-    border-radius: 4px;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
     margin-block: 1rem;
 
     transition: transform 0.5s var(--spring-default), scale 0.5s var(--spring-default), background-color 0.1s ease-in;
 }
 
-input[type="button"]:hover{
-    transform: rotateZ(-2.5deg);
-    scale: 1.15;
-    background-color: var(--color-accent);
-}
-
-nav{
-    height: 10rem;
-}
-
-#footer{
-    margin-top: auto;
-    align-items: end;
-    display: flex;   
-}
-
-nav, #footer{
+nav {
+    height: 5rem;
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding-inline: 2rem;
-    padding-block:  4rem auto;
-    background-color: var(--color-background);
-    box-shadow: rgba(17, 12, 46, 0.15) 0px 16px 100px 16px;
 }
 
-.presentation-text{
-    padding: 2rem 4rem;
+nav,
+#footer {
+    padding-inline: 1rem;
+    padding-block: 1rem;
+    background-color: var(--color-background);
+    box-shadow: rgba(22, 14, 69, 0.4) 0px 16px 100px 16px;
+}
+
+#footer {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+
+#footer div {
+    margin-block: 1rem;
+}
+
+#footer div h1 {
+    margin-top: 0;
+}
+
+.presentation-text {
+    padding: 0rem 0.5rem;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-h1{
+h1 {
     margin-block: 1rem;
+    font-size: x-large;
 }
 
-h1, h2{
-    font-family:'Lucida Sans Unicode', monospace;
+p {
+    font-size: small;
+}
+
+h1,
+h2 {
+    font-family: var(--font-title);
     color: var(--color-primary);
 }
 
-ul{
+ul {
     display: flex;
     flex-direction: column;
     list-style-type: circle;
     list-style-position: inside;
+    text-decoration: underline;
     color: var(--color-tetrary);
 }
-aside ul{
+
+aside ul {
     color: var(--color-background);
 }
 
-li{
+li {
     margin-block: 0.1rem;
     line-height: normal;
 }
 
-.page-guide{
+.page-guide {
+    font-family: var(--font-title);
+    display: flex;
+    flex-direction: row;
+    gap: 0.8rem;
     align-items: flex-end;
     list-style-type: none;
 }
 
-a{
+a {
     color: inherit;
     text-decoration: 2px transparent underline wavy;
     transition: text-decoration 0.2s;
 }
 
-a:hover{
+a:hover {
     text-decoration-color: var(--color-tertiary);
 }
 
-img{
+img {
     border-radius: 4rem;
-    margin: 2rem;
+    margin: 0rem 2rem 2rem 2rem;
     box-shadow: 0px 0px 70px 10px rgba(0, 0, 0, 0.5);
 
     transition: transform 0.5s var(--spring-default), scale 0.5s var(--spring-default), box-shadow 0.3s ease;
 }
 
-img:hover{
-    transform: rotateZ(-15deg);
-    scale: 1.05;
-    box-shadow: 0px 0px 70px 10px rgba(0, 0, 0, 0.3);
-}
-main a{
+main a {
     text-decoration: 2px solid underline wavy;
     text-decoration-color: var(--color-secondary);
 }
-main a:hover{
+
+main a:hover {
     color: var(--color-accent);
     text-decoration-color: var(--color-accent);
 }
 
-.right-side{
+.right-side {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: flex-start;
+    max-width: 30rem;
 }
 
-mark{/*como puedo hacer un componente así*/
+mark {
+    /*como puedo hacer un componente así*/
+    font-family: var(--font-title);
     background: none;
     color: var(--color-accent);
 }
 
-.header-profile{
+.header-profile {
     display: flex;
     flex-direction: row;
     align-items: center;
 }
-.header-profile img:hover{/*añadir otro que cuando hagas click se quede la otra imagen hasta que vuelvas a clickar*/
-    /*rotar en y, cuando esté en el 50% de la anim cambiar el sprite*/
+
+.header-icon {
+    margin: 0.2rem 0.8rem 0.2rem 0.2rem;
+    box-shadow: none;
+    transition: transform 0.6s;
 }
 
-.mascot-image{
+.mascot-image {
     margin-bottom: 2rem;
 }
 
-.contact-container{
+.hideOnMobile {
+    display: none;
+}
+
+.icon {
+    margin: 0;
+    position: relative;
+    top: 8px;
+    box-shadow: none;
+}
+
+.icon:hover {
+    transform: initial;
+    scale: initial;
+    box-shadow: initial;
+}
+
+.menu-button {
+    margin: 0rem 1rem 0.5rem 0rem;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 160px;
+    display: none;
+    flex-direction: column;
+    padding-block: 2rem;
+    z-index: 999;
+    box-shadow: -10px 0 10px 100vw rgba(0, 0, 0, 0.4);
+    background-color: var(--color-tertiary);
+    list-style: none;
+    text-decoration: none;
+}
+
+.sidebar li:hover:not(:first-child) {
+    background-color: var(--color-primary);
+}
+
+.sidebar li:first-child {
+    align-self: flex-end;
+    padding: 0rem 2rem 1rem;
+}
+
+.sidebar a {
+    display: block;
+    padding: 1rem 2rem;
+}
+
+/*flip image https://www.geeksforgeeks.org/css/how-to-create-a-3d-flip-box-with-css/ */
+.header-icon {
+    width: 70px;
+    height: 70px;
+    margin-top: auto;
+    margin-left: auto;
+    perspective: 1000px;
+}
+
+.inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 1s;
+    transform-style: preserve-3d;
+}
+
+/* For positioning the front-side and back-side elements */
+.icon-cartoon,
+.icon-realistic {
+    margin: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    box-shadow: none;
+    backface-visibility: hidden;
+}
+
+.icon-cartoon:hover {
+    transform: none;
+}
+
+.icon-realistic {
+    transform: rotateY(180deg);
+}
+
+.header-icon img:hover {
+    box-shadow: none;
+    scale: initial;
+}
+
+.contact-container {
     display: flex;
     min-height: 13rem;
     height: auto;
@@ -219,23 +331,23 @@ mark{/*como puedo hacer un componente así*/
     align-items: center;
     padding: 2rem;
     border-radius: 1.5rem;
-    background-color: var(--color-tetrary); 
+    background-color: var(--color-tetrary);
 }
 
-.contact-left{
+.contact-left {
     display: flex;
     flex-direction: column;
     align-items: start;
     gap: 1rem;
 }
 
-.contact-inputs, .contact-left button{
+.contact-inputs,
+.contact-left button {
     border: none;
     outline: none;
 }
 
-.contact-inputs{
-    font-family:'Lucida Sans Unicode', monospace;
+.contact-inputs {
     font-size: medium;
     width: 250px;
     height: 30px;
@@ -244,22 +356,21 @@ mark{/*como puedo hacer un componente así*/
     background-color: var(--color-inside-background);
 }
 
-.contact-left textarea{
+.contact-left textarea {
     height: 100px;
     padding-block: 0.8rem;
     border-radius: 18px;
 }
 
-.contact-inputs:focus{
+.contact-inputs:focus {
     border: 4px solid var(--color-secondary);
 }
 
-.contact-inputs::placeholder{
+.contact-inputs::placeholder {
     color: var(--color-secondary);
 }
 
-.contact-left button{
-    font-family:'Lucida Sans Unicode', monospace;
+.contact-left button {
     font-size: large;
     color: var(--color-inside-background);
     background-color: var(--color-secondary);
@@ -269,26 +380,124 @@ mark{/*como puedo hacer un componente así*/
     transition: transform 0.5s var(--spring-default), scale 0.5s var(--spring-default), background-color 0.1s ease-in;
 }
 
-.contact-left button:hover{
-    transform: rotateZ(-2.5deg);
-    scale: 1.15;
-    background: var(--color-accent);
-}
-
-.contact-left-title{
+.contact-left-title {
     margin-top: 0;
     margin-bottom: 1rem;
 }
 
-.contact-left-title h2{
-    font-size:xx-large;
+.contact-left-title h2 {
+    font-size: xx-large;
     margin-bottom: 5px;
 }
 
-.contact-left-title hr{
+.contact-left-title hr {
     border: none;
     width: 150px;
     height: 5px;
     background-color: var(--color-secondary);
     border-radius: 1rem;
+}
+
+
+@media (min-width: 800px) {
+
+    .hideOnMobile {
+        display: contents;
+    }
+
+    .menu-button {
+        display: none;
+    }
+
+    main {
+        /*checkear: al hacerse pequeño se quita el borde*/
+        align-self: center;
+        max-width: 80rem;
+        width: auto;
+        background-color: var(--color-inside-background);
+        border-radius: 2rem;
+        margin: 4rem;
+        padding: 2rem 4rem;
+    }
+
+    img {
+        border-radius: 4rem;
+        margin: 2rem;
+        box-shadow: 0px 0px 70px 10px rgba(0, 0, 0, 0.5);
+
+        transition: transform 0.5s var(--spring-default), scale 0.5s var(--spring-default), box-shadow 0.3s ease;
+    }
+
+    nav,
+    #footer {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding-inline: 2rem;
+        padding-block: 4rem auto;
+        background-color: var(--color-background);
+        box-shadow: rgba(17, 12, 46, 0.15) 0px 16px 100px 16px;
+    }
+
+    #footer {
+        display: flex;
+        align-items: start;
+        margin-top: 0;
+    }
+
+    h1 {
+        margin-block: 1rem;
+        font-size: x-large;
+    }
+
+    p {
+        font-size: medium;
+    }
+
+    nav {
+        height: 6rem;
+    }
+
+    .presentation-text {
+        padding: 0rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .right-side {
+        align-items: flex-end;
+        text-align: right;
+    }
+
+    input[type="button"]:hover {
+        transform: rotateZ(-2.5deg);
+        scale: 1.15;
+        background-color: var(--color-accent);
+    }
+/*flip image
+    .header-icon:hover .inner {
+        transform: rotateY(180deg);
+    }
+
+    .icon-realistic:hover {
+        transform: rotateY(180deg);
+    }*/
+
+    img:hover {
+        transform: rotateZ(-15deg);
+        scale: 1.05;
+        box-shadow: 0px 0px 70px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .contact-left button:hover {
+        transform: rotateZ(-2.5deg);
+        scale: 1.15;
+        background: var(--color-accent);
+    }
+
+    ul {
+        text-decoration: none;
+    }
 }
