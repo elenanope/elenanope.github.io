@@ -4,7 +4,7 @@ window.addEventListener('load', function () {
     header.innerHTML = `
     <nav>
         <div class="header-profile">
-            <img>
+            <img src="./assets/plantMascot.png" height="70">
             <h1>elenanope</h1>
         </div>
         <ul class='page-guide'>
