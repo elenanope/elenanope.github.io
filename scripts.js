@@ -31,25 +31,25 @@ function turnIcon() {
     }
 }
 
-/* captcha verification*/
 const form = document.querySelector('.contact-form');
+if (form != null) {
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
 
-form.addEventListener('submit', function (e) {
-    e.preventDefault();
+        if (!validateFields()) {
+            return;
+        }
 
-    if (!validateFields()) {
-        return;
-    }
-    
-    //captcha
-    const hCaptcha = form.querySelector('textarea[name=h-captcha-response]').value;
-    if (!hCaptcha) {
-        alert("Please fill out captcha field");
-        return;
-    }
+        //captcha
+        const hCaptcha = form.querySelector('textarea[name=h-captcha-response]').value;
+        if (!hCaptcha) {
+            alert("Please fill out captcha field");
+            return;
+        }
 
-    e.currentTarget.submit();
-});
+        e.currentTarget.submit();
+    });
+}
 
 let validName = true;
 let validEmail = true;
