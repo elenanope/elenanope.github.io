@@ -346,7 +346,7 @@ mark {
     outline: none;
 }
 
-.contact-inputs {
+.contact-inputs {/*fix size in very small screens*/
     font-size: medium;
     width: 250px;
     height: 30px;

@@ -30,3 +30,17 @@ function turnIcon() {
         didTurn = false;
     }
 }
+
+/* captcha verification*/
+const form = document.querySelector('.contact-left');
+
+form.addEventListener('submit', function(e) {
+
+    const hCaptcha = form.querySelector('textarea[name=h-captcha-response]').value;
+
+    if (!hCaptcha) {
+        e.preventDefault();
+        alert("Please fill out captcha field");
+        return;
+    }
+});
