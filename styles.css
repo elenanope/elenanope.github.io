@@ -328,7 +328,7 @@ mark {
     min-height: 13rem;
     max-width: 20rem;
     height: auto;
-    width: 20rem;
+    width: min(80%, 300px);
     justify-self: center;
     justify-content: start;
     align-items: center;
@@ -353,7 +353,7 @@ mark {
 .contact-inputs {
     /*fix size in very small screens*/
     font-size: medium;
-    width: 250px;
+    width: min(80%, 250px);
     height: 30px;
     border-radius: 26px;
     padding: 0.4rem 0.4rem 0.4rem 0.8rem;
@@ -429,7 +429,11 @@ mark {
         margin-block: 0.5rem;
     }
 
-
+@media (max-width:300px){
+    .header-profile h1{
+        display: none;
+    }
+}
 @media (min-width: 800px) {
 
     .hideOnMobile {
@@ -522,7 +526,6 @@ mark {
     .contact-form{
         flex-direction: row;
         justify-content: space-between;
-        gap: 7rem;
     }
 
     .contact-left, .contact-right {
@@ -530,8 +533,12 @@ mark {
         flex-direction: column;
     }
 
+    .contact-left{
+        width: 100%;
+    }
     .contact-right{
         align-items: end;
+        width:50%;
         gap: 2rem;
     }
     
