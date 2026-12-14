@@ -32,15 +32,90 @@ function turnIcon() {
 }
 
 /* captcha verification*/
-const form = document.querySelector('.contact-left');
+const form = document.querySelector('.contact-form');
 
-form.addEventListener('submit', function(e) {
+form.addEventListener('submit', function (e) {
+    e.preventDefault();
 
+    if (!validateFields()) {
+        return;
+    }
+    
+    //captcha
     const hCaptcha = form.querySelector('textarea[name=h-captcha-response]').value;
-
     if (!hCaptcha) {
-        e.preventDefault();
         alert("Please fill out captcha field");
         return;
     }
+
+    e.submit();
 });
+
+let validName = true;
+let validEmail = true;
+let validMessage = true;
+
+function validateFields() {
+    let valid = true;
+
+    //name
+    const nameField = document.getElementById("form-name");
+    let nameError;
+
+    nameField.value = nameField.value.trim("");
+    if (!nameField.checkValidity()) {
+        valid = false;
+        validName = false;
+        nameError = document.getElementById("name-error");
+        handleError(nameField, nameError, validName);
+    }
+    else if (!validName) {
+        validName = true;
+        nameError = document.getElementById("name-error");
+        handleError(nameField, nameError, validName);
+    }
+
+    //email
+    const emailField = document.getElementById("form-email");
+    let emailError;
+
+    emailField.value = emailField.value.trim("");
+    if (!emailField.checkValidity()) {
+        valid = false;
+        validEmail = false;
+        emailError = document.getElementById("email-error");
+        handleError(emailField, emailError, validEmail);
+    }
+    else if (!validEmail) {
+        validEmail = true;
+        emailError = document.getElementById("email-error");
+        handleError(emailField, emailError, validEmail);
+    }
+
+    //message
+    const messageField = document.getElementById("form-message");
+    let messageError;
+
+    messageField.value = messageField.value.trim("");
+    if (!messageField.checkValidity()) {
+        valid = false;
+        validMessage = false;
+        messageError = document.getElementById("message-error");
+        handleError(messageField, messageError, validMessage);
+    }
+    else if (!validMessage) {
+        validMessage = true;
+        messageError = document.getElementById("message-error");
+        handleError(messageField, messageError, validMessage);
+    }
+
+    return valid;
+}
+
+function handleError(inputField, errorText, isValid) {
+    isValid ? errorText.classList.remove("visible") : errorText.classList.add("visible");
+    isValid ? inputField.classList.remove("invalid") : inputField.classList.add("invalid");
+    errorText.setAttribute("aria-hidden", isValid);
+    errorText.setAttribute("aria-invalid", !isValid);
+    isValid ? inputField.removeEventListener('change', validateFields) : inputField.addEventListener('change', validateFields);
+}

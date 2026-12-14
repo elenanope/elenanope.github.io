@@ -15,22 +15,32 @@
             <h1>site under construction</h1>
 
             <div class="contact-container">
-                <form action="https://api.web3forms.com/submit" method="POST" class="contact-left">
-                    <div class="contact-left-title">
-                        <h2>Get in touch</h2>
-                        <hr>
-                    </div>
-                    <input type="hidden" name="access_key" value="06b13924-b9b7-46d2-a74d-9bcb0cdf0fb4">
-                    <input type="text" name="name" placeholder="your name" class="contact-inputs" required>
-                    <input type="email" name="email" placeholder="your email" class="contact-inputs" required>
-                    <textarea name="message" placeholder="your message" class="contact-inputs" required></textarea>
-
-                    <div class="h-captcha" data-captcha="true"></div>
-                    <button type="submit">submit</button>
-                    <!--<p>This site is protected by <a href="https://www.hCaptcha.com">hCaptcha</a> and its
-                        <a href="https://www.hcaptcha.com/privacy">Privacy Policy</a> and
-                        <a href="https://www.hcaptcha.com/terms">Terms of Service</a> apply.
-                    </p>-->
+                <form action="https://api.web3forms.com/submit" method="POST" class="contact-form" novalidate>
+                    <section class="contact-left">
+                        <div class="contact-form-title">
+                            <h2>Get in touch</h2>
+                            <hr>
+                        </div>
+                        <input type="hidden" name="access_key" value="06b13924-b9b7-46d2-a74d-9bcb0cdf0fb4">
+                        <input type="text" name="name" placeholder="your name" class="contact-inputs"
+                            pattern="[a-zA-Z]{2,12}" required id="form-name">
+                        <p class="error-text" id="name-error" aria-hidden="true">must contain between 2 and 12 letters
+                        </p>
+                        <input type="email" name="email" placeholder="your email" class="contact-inputs" required
+                            id="form-email">
+                        <p class="error-text" id="email-error" aria-hidden="true">enter a valid email address</p>
+                        <textarea name="message" placeholder="your message" class="contact-inputs" required
+                            minlength="5" maxlength="500" id="form-message"></textarea>
+                        <p class="error-text" id="message-error" aria-hidden="true">must contain between 5 and 500
+                            characters</p>
+                    </section>
+                    <section class="contact-right">
+                        <section>
+                            <div class="h-captcha form-captcha" data-captcha="true" data-size="compact"></div>
+                        <p>your message will be answered asap!</p>
+                        </section>
+                        <button type="submit">submit</button>
+                    </section>
                 </form>
 
             </div>
