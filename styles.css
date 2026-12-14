@@ -182,14 +182,6 @@ a:hover {
     text-decoration-color: var(--color-tertiary);
 }
 
-img {
-    border-radius: 4rem;
-    margin: 0rem 2rem 2rem 2rem;
-    box-shadow: 0px 0px 70px 10px rgba(0, 0, 0, 0.5);
-
-    transition: transform 0.5s var(--spring-default), scale 0.5s var(--spring-default), box-shadow 0.3s ease;
-}
-
 main a {
     text-decoration: 2px solid underline wavy;
     text-decoration-color: var(--color-secondary);
@@ -227,6 +219,12 @@ mark {
 }
 
 .mascot-image {
+    border-radius: 4rem;
+    margin: 0rem 2rem 2rem 2rem;
+    box-shadow: 0px 0px 70px 10px rgba(0, 0, 0, 0.5);
+
+    transition: transform 0.5s var(--spring-default), scale 0.5s var(--spring-default), box-shadow 0.3s ease;
+
     margin-bottom: 2rem;
 }
 
@@ -305,6 +303,7 @@ mark {
     position: absolute;
     width: 100%;
     height: 100%;
+    border-radius: 4rem;
     -webkit-backface-visibility: hidden;
     box-shadow: none;
     backface-visibility: hidden;
@@ -325,8 +324,12 @@ mark {
 
 .contact-container {
     display: flex;
+    flex-direction: column;
     min-height: 13rem;
+    max-width: 20rem;
     height: auto;
+    width: min(80%, 300px);
+    justify-self: center;
     justify-content: start;
     align-items: center;
     padding: 2rem;
@@ -334,29 +337,32 @@ mark {
     background-color: var(--color-tetrary);
 }
 
-.contact-left {
+.contact-form {
     display: flex;
     flex-direction: column;
     align-items: start;
-    gap: 1rem;
 }
 
 .contact-inputs,
-.contact-left button {
+.contact-form button {
     border: none;
     outline: none;
+    margin-top: 2rem;
 }
 
 .contact-inputs {
+    /*fix size in very small screens*/
     font-size: medium;
-    width: 250px;
+    width: min(80%, 250px);
     height: 30px;
     border-radius: 26px;
     padding: 0.4rem 0.4rem 0.4rem 0.8rem;
     background-color: var(--color-inside-background);
 }
 
-.contact-left textarea {
+.contact-form textarea {
+    resize: vertical;
+    min-height: 50px;
     height: 100px;
     padding-block: 0.8rem;
     border-radius: 18px;
@@ -370,27 +376,28 @@ mark {
     color: var(--color-secondary);
 }
 
-.contact-left button {
+.contact-form button {
     font-size: large;
     color: var(--color-inside-background);
     background-color: var(--color-secondary);
     border-radius: 18px;
     padding: 0.6rem;
+    margin-top: 1rem;
 
     transition: transform 0.5s var(--spring-default), scale 0.5s var(--spring-default), background-color 0.1s ease-in;
 }
 
-.contact-left-title {
+.contact-form-title {
     margin-top: 0;
     margin-bottom: 1rem;
 }
 
-.contact-left-title h2 {
+.contact-form-title h2 {
     font-size: xx-large;
     margin-bottom: 5px;
 }
 
-.contact-left-title hr {
+.contact-form-title hr {
     border: none;
     width: 150px;
     height: 5px;
@@ -398,7 +405,35 @@ mark {
     border-radius: 1rem;
 }
 
+.error-text {
+    font-family: var(--font-title);
+    font-size: medium;
+    color: var(--color-background);
+    padding-left: 1rem;
+    max-width: 250px;
+    display: none;
+}
 
+.visible {
+    display: block;
+}
+
+.contact-form .invalid {
+    border: 4px solid var(--color-background);
+}
+.form-captcha{
+    margin-block: 1rem;
+}
+
+    .contact-right p{
+        margin-block: 0.5rem;
+    }
+
+@media (max-width:300px){
+    .header-profile h1{
+        display: none;
+    }
+}
 @media (min-width: 800px) {
 
     .hideOnMobile {
@@ -420,7 +455,7 @@ mark {
         padding: 2rem 4rem;
     }
 
-    img {
+    .mascot-image {
         border-radius: 4rem;
         margin: 2rem;
         box-shadow: 0px 0px 70px 10px rgba(0, 0, 0, 0.5);
@@ -476,25 +511,55 @@ mark {
         scale: 1.15;
         background-color: var(--color-accent);
     }
-/*flip image
-    .header-icon:hover .inner {
-        transform: rotateY(180deg);
-    }
 
-    .icon-realistic:hover {
-        transform: rotateY(180deg);
-    }*/
-
-    img:hover {
+    .mascot-image:hover {
         transform: rotateZ(-15deg);
         scale: 1.05;
         box-shadow: 0px 0px 70px 10px rgba(0, 0, 0, 0.3);
     }
 
-    .contact-left button:hover {
+
+    .contact-container {
+        max-width: 80rem;
+        width: 35rem;
+    }
+    .contact-form{
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .contact-left, .contact-right {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .contact-left{
+        width: 100%;
+    }
+    .contact-right{
+        align-items: end;
+        width:50%;
+        gap: 2rem;
+    }
+    
+    .form-captcha{
+        justify-self: flex-end;
+    }
+
+    .contact-right p{
+        text-align: end;
+    }
+
+    .contact-right{
+        flex-direction: column-reverse;
+    }
+    .contact-form button {
+        margin-top: 0;
+    }
+    .contact-form button:hover {
         transform: rotateZ(-2.5deg);
         scale: 1.15;
-        background: var(--color-accent);
+        background-color: var(--color-accent);
     }
 
     ul {
