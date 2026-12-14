@@ -357,6 +357,8 @@ mark {
 }
 
 .contact-left textarea {
+    resize: vertical;
+    min-height: 50px;
     height: 100px;
     padding-block: 0.8rem;
     border-radius: 18px;
