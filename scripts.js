@@ -48,7 +48,7 @@ form.addEventListener('submit', function (e) {
         return;
     }
 
-    e.submit();
+    e.currentTarget.submit();
 });
 
 let validName = true;
