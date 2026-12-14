@@ -18,7 +18,7 @@ window.addEventListener('load', function () {
             <li class="hideOnMobile"><a href="./ocean.html">ocean</a></li>
             <li class="hideOnMobile"><a href="./projects.html">projects</a></li>
             <li class="hideOnMobile"><a href="./blog.html">blog</a></li>
-            <li class="hideOnMobile"><a href="./contact.html">contact</a></li>
+            <li class="hideOnMobile"><a href="./contact.html">about me</a></li>
             <li class="menu-button" onclick="showSidebar()"><img class="icon" src="./assets/icon_menu.svg" alt="open menu button" width=35></li>
         </ul>
         <ul class='sidebar'>
@@ -28,7 +28,7 @@ window.addEventListener('load', function () {
             <li><a href="./ocean.html">ocean</a></li>
             <li><a href="./projects.html">projects</a></li>
             <li><a href="./blog.html">blog</a></li>
-            <li><a href="./contact.html">contact</a></li>
+            <li><a href="./contact.html">about me</a></li>
         </ul>
     </nav>`;
     footer.innerHTML = `
