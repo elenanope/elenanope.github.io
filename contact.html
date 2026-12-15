@@ -11,45 +11,170 @@
 <body>
     <div class="container">
         <header id="header"></header>
-        <main>
-            <h1>site under construction</h1>
-
-            <div class="contact-container">
-                <form action="https://api.web3forms.com/submit" method="POST" class="contact-form" novalidate>
-                    <section class="contact-left">
-                        <div class="contact-form-title">
-                            <h2>Get in touch</h2>
-                            <hr>
-                        </div>
-                        <input type="hidden" name="access_key" value="06b13924-b9b7-46d2-a74d-9bcb0cdf0fb4">
-                        <input type="text" name="name" placeholder="your name" class="contact-inputs"
-                            pattern="[A-Za-zÀ-ÖØ-öø-ÿ -]{2,30}" required id="form-name">
-                        <p class="error-text" id="name-error" aria-hidden="true">must contain between 2 and 30 letters
-                        </p>
-                        <input type="email" name="email" placeholder="your email" class="contact-inputs" required
-                            id="form-email">
-                        <p class="error-text" id="email-error" aria-hidden="true">enter a valid email address</p>
-                        <textarea name="message" placeholder="your message" class="contact-inputs" required
-                            minlength="5" maxlength="500" id="form-message"></textarea>
-                        <p class="error-text" id="message-error" aria-hidden="true">must contain between 5 and 500
-                            characters</p>
+        <div class="side-tabs">
+            <main class="left-panel">
+                <section class="about-me">
+                    <section class="about-header">
+                    <h1>about me</h1>
+                    <img src="./assets/about-placeholder.png">
                     </section>
-                    <section class="contact-right">
-                        <section>
-                            <div class="h-captcha form-captcha" data-captcha="true" data-size="compact"></div>
-                        <p>your message will be answered asap!</p>
+                    <h2>3D generalist and creative developer</h2>
+                    <p>hello!! i am <strong>elenanope</strong>, an artist creating for other humans to enjoy, sharing my love for many kinds of mediums, and
+                        developing stories through videogames, crafts, drawings, <mark><dfn
+                                title="just like this one!!">websites*</dfn></mark> and animations</p>
+                        <p>open to working on creative human-made projects!</p>
+
+                    <p>for any questions or offers, you can contact through the form below or <a href="#contact">click here</a></p>
+                    <p>are you another artist interested in a trade? let’s talk!</p>
+                    
+
+
+
+
+                    <!--<h2>soft skills</h2>
+                    <ul>
+                        <li>this is a soft skill</li>
+                    </ul>-->
+
+                    <!--<h2>technical skills</h2>
+                    <p>[insertar sopa de letras]</p>
+                    <div class="soup-element">
+                        <img>
+                        <p>image name</p>
+                    </div>-->
+
+                    <h2>some of my game jam games</h2>
+                    <section class="project-container">
+                        <article class="project-card">
+                            <a href="https://elenanope.itch.io/back-home" target="_blank">
+                                <iframe frameborder="0"
+                                    src="https://itch.io/embed/3183754?linkback=true&amp;border_width=0" width="180"
+                                    height="140"></iframe>
+                                <h3>Back Home</h3>
+                                <p>come home with the help of the ravens</p>
+                            </a>
+                        </article>
+                        <article class="project-card">
+                            <a href="https://elenanope.itch.io/tricksfortreats" target="_blank">
+                                <iframe frameborder="0" src="https://itch.io/embed/3844090?border_width=0" width="180"
+                                    height="140"></iframe>
+                                <h3>Tricks for Treats</h3>
+                                <p>do tricks, get treats!</p>
+                            </a>
+                        </article>
+                        <article class="project-card">
+                            <a href="https://elenanope.itch.io/decyphering-places" target="_blank">
+                                <iframe frameborder="0" src="https://itch.io/embed/4309951?border_width=0" width="180"
+                                    height="140"></iframe>
+                                <h3>Decyphering Places</h3>
+                                <p>understand villages, help its folks</p>
+                            </a>
+                        </article>
+                        <article class="project-card">
+                            <a href="https://elenanope.itch.io/caught-in-a-painting" target="_blank">
+                                <iframe frameborder="0" src="https://itch.io/embed/5139390?border_width=0" width="180"
+                                    height="140"></iframe>
+                                <h3>Caught in a Painting</h3>
+                                <p>mysterious eyes studying humans in a museum</p>
+                            </a>
+                        </article>
+                    </section>
+                </section>
+
+                <div class="contact-container" id="contact">
+                    <form action="https://api.web3forms.com/submit" method="POST" class="contact-form" novalidate>
+                        <section class="contact-left">
+                            <div class="contact-form-title">
+                                <h2>Get in touch</h2>
+                                <hr>
+                            </div>
+                            <input type="hidden" name="access_key" value="06b13924-b9b7-46d2-a74d-9bcb0cdf0fb4">
+                            <input type="text" name="name" placeholder="your name" class="contact-inputs"
+                                pattern="[A-Za-zÀ-ÖØ-öø-ÿ -]{2,30}" required id="form-name">
+                            <p class="error-text" id="name-error" aria-hidden="true">must contain between 2 and 30
+                                letters
+                            </p>
+                            <input type="email" name="email" placeholder="your email" class="contact-inputs" required
+                                id="form-email">
+                            <p class="error-text" id="email-error" aria-hidden="true">enter a valid email address</p>
+                            <textarea name="message" placeholder="your message" class="contact-inputs" required
+                                minlength="5" maxlength="500" id="form-message"></textarea>
+                            <p class="error-text" id="message-error" aria-hidden="true">must contain between 5 and 500
+                                characters</p>
                         </section>
-                        <button type="submit">submit</button>
-                    </section>
-                </form>
+                        <section class="contact-right">
+                            <section>
+                                <div class="h-captcha form-captcha" data-captcha="true" data-size="compact"></div>
+                                <p>your message will be answered asap!</p>
+                            </section>
+                            <button type="submit">submit</button>
+                        </section>
+                    </form>
 
-            </div>
+                </div>
 
-            <div action="" class="contact-right"></div>
+                <p>you can follow me on <a href="https://elenanope.itch.io/" target="_blank">itch.io</a> in the meantime
+                </p>
+                <p>or contact me through <a href="https://www.instagram.com/elenanope/" target="_blank">instagram</a>
+                </p>
+            </main>
+            <aside class="right-panel">
+                <section class="aside-section">
+                    <h2 class="header-highlight">some of my favourites</h2>
+                    <h3>favourite things:</h3>
+                    <p>elemental beings, elves, ducks, whymsical knights, wii, you get the gist ;)</p>
 
-            <p>you can follow me on <a href="https://elenanope.itch.io/" target="_blank">itch.io</a> in the meantime</p>
-            <p>or contact me through <a href="https://www.instagram.com/elenanope/" target="_blank">instagram</a></p>
-        </main>
+                    <h3>latest played games:</h3>
+                    <ul>
+                        <li>bread and fred</li>
+                        <li>thank you bus driver</li>
+                        <li>planet of lana</li>
+                        <li>eastward</li>
+                    </ul>
+
+                    <h3>favourite series (and films):</h3>
+                    <ul>
+                        <li>severance</li>
+                        <li>the office</li>
+                        <li>community</li>
+                        <li>bee and puppycat</li>
+                        <li>wildwood!!</li>
+                        <li>the handmaid's tale</li>
+                    </ul>
+
+                    <h3>currently listening to:</h3>
+                    <ul>
+                        <li>la mala reputación - ciudad jara</li>
+                        <li>bunnies - oliver richman</li>
+                        <li>stop the wedding! - ashe</li>
+                    </ul>
+                </section>
+                <section class="aside-section">
+                    <h2 class="header-highlight">fun facts</h2>
+                    <h3>game dev beginning</h3>
+                    <p>i started learning about game development in september 2024 'accidentally':
+                    </p>
+                    <ul>
+                        <li>i chose that course because of animation, though that was the class with the fewest hours :(
+                        </li>
+                    </ul>
+                    <h3>game jams</h3>
+                    <p>i love participating in game jams, making all the programming,
+                        art and audio myself, the greater the challenge the better!
+                    </p>
+                    <p>(though the last few game jams may disagree hehehe...)</p>
+                    <h3>other crafts</h3>
+                    <p>other creative hobbies that i like to do are:</p>
+                    <ul>
+                        <li>crocheting, sewing and knitting</li>
+                        <li>woodcarving</li>
+                        <li>clay sculpting</li>
+                        <li>playing dnd</li>
+                        <li>playing instruments: trumpet (and sometimes piano)</li>
+                    </ul>
+                </section>
+            </aside>
+        </div>
         <footer id="footer"></footer>
     </div>
     <script src="https://web3forms.com/client/script.js" async defer></script>
