@@ -7,6 +7,8 @@
     <title>elenanope's portfolio</title>
     <link rel="stylesheet" href="./styles.css">
     <style>
+        .blogs-tab {}
+
         .blogs-tab h3,
         .blogs-tab p {
             line-height: 1rem;
@@ -39,7 +41,7 @@
             align-self: flex-end;
         }
 
-        .entries-container {
+        #entries-container {
             /* en móvil solo modal al buscar 
              si le das a enter o a la lupa se busca 
              si clickas en alguna de las entries:
@@ -50,6 +52,7 @@
         .blog-entry {
             display: flex;
             flex-direction: row;
+            flex-wrap: wrap;
             align-items: center;
             gap: 1rem;
             cursor: pointer;
@@ -67,11 +70,17 @@
         .blog-entry p {
             font-size: small;
             text-wrap: balance;
+            overflow-wrap: break-word;
             width: 50%;
             flex-shrink: 0;
         }
 
-        .blogs-tab hr, .blog-header_line {
+        .blog-entry hr {
+            flex-basis: 100%;
+        }
+
+        .blogs-tab hr,
+        .blog-header_line {
             border: none;
             margin-inline: auto;
             width: 100%;
@@ -106,32 +115,45 @@
             justify-content: flex-start;
         }
 
-        .blog-header h1{
+        .blog-header h1 {
             margin-bottom: 0;
         }
 
-        .blog-header h2{
+        .blog-header h2 {
             font-size: medium;
-            color:#444d60;
+            color: #444d60;
         }
 
-        .blog-header > p {
+        .blog-header>p {
             white-space: nowrap;
         }
 
-        .blog-header_line{
+        .blog-header_line {
             margin-block: 0.5rem 2rem;
         }
 
+        .invisible {
+            display: none;
+        }
 
 
         @media(min-width:800px) {
             .side-tabs aside {
+                min-width: 16rem;
                 max-width: 35rem;
+                flex: 1 1 0;
             }
 
             #blog-detail {
                 min-height: 30rem;
+            }
+
+            #search-icon:hover {
+                background-color: #276a5e;
+            }
+
+            #search-input {
+                min-width: 0;
             }
         }
     </style>
@@ -145,24 +167,28 @@
                 <section class="aside-section blogs-tab">
                     <div id="search-bar">
                         <input type="text" name="search-bar" id="search-input" placeholder="search any words">
-                        <img id="search-icon" src="./assets/icon_search.svg" width="20">
+                        <img onclick="searchEntries()" id="search-icon" src="./assets/icon_search.svg" width="20">
                     </div>
-                    <section class="entries-container">
+                    <section id="entries-container">
+                        <p id="no-result" class="invisible">we couldn't find that!</p>
                         <article onclick="changeBlogDetail('entry1')" class="blog-entry">
                             <h3>AI and its uses</h3>
-                            <p>we all know about it</p>
+                            <p>we all know about</p>
+                            <p class="invisible">ai artificial intelligence future dystopia</p>
+                            <hr>
                         </article>
-                        <hr>
                         <!--<article class="blog-entry">
                             <h3>Finding good references</h3>
                             <p>and not feel bad</p>
+                            <p class="invisible"> life references</p>
+                            <hr>
                         </article>
-                        <hr>
                         <article class="blog-entry">
                             <h3>Search for inspiration</h3>
                             <p>finding your light</p>
-                        </article>
-                        <hr>-->
+                            <p class="invisible"> inspo tricks burnout life</p>
+                            <hr>
+                        </article>-->
                     </section>
                 </section>
             </aside>

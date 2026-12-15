@@ -40,10 +40,62 @@ function turnIcon() {
     }
 }
 
-async function changeBlogDetail(detailId){
+async function changeBlogDetail(detailId) {
     const blogDetail = document.getElementById('blog-detail');
     const entry = await fetch(`./blog-entries/${detailId}.html`);
     blogDetail.innerHTML = await entry.text();
+}
+
+const searchInput = document.getElementById('search-input');
+if (searchInput != null) {
+    searchInput.onkeydown = function (e) {
+        var keyCode = e.code || e.key;
+        if (keyCode == 'Enter') {
+            searchEntries();
+        }
+    };
+}
+
+function searchEntries() {
+    const textToSearch = searchInput.value.toLowerCase().trim();
+
+
+    const entriesContainer = document.getElementById('entries-container');//aqui se añadirán los artículos
+    const noResultText = document.getElementById('no-result');//aqui se añadirán los artículos
+    const entries = [...entriesContainer.children];
+    const entriesText = entries.map((entryText) => entryText.textContent.toLowerCase());
+    
+    let isResult = false;
+    if (textToSearch === "") {
+        for (const entry of entries) {
+            if (entry.classList.contains("invisible")) {
+                entry.classList.remove("invisible");
+            }
+        }
+
+        isResult = true;
+    }
+
+    for (let i = 0; i < entries.length; i++) {
+        if (entriesText[i].includes(textToSearch)) {
+            if (entries[i].classList.contains("invisible")) {
+                entries[i].classList.remove("invisible");
+            }
+            isResult = true;
+        }
+        else {
+            entries[i].classList.add("invisible");
+        }
+    }
+
+    if (!isResult) {
+        if (noResultText.classList.contains("invisible")) {
+            noResultText.classList.remove("invisible");
+        }
+    }
+    else {
+        noResultText.classList.add("invisible");
+    }
 }
 
 const form = document.querySelector('.contact-form');
