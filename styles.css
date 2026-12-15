@@ -301,7 +301,10 @@ mark {
     width: 200px;
     height: 200px;
     border-radius: 1rem;
+    border: 6px solid var(--color-accent);
     margin-top: 2rem;
+    transform: rotateY(180deg) rotateZ(13deg);
+    scale: 0.9;
 }
 
 .about-header {
