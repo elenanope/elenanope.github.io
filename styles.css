@@ -246,6 +246,8 @@ mark {
 }
 
 .aside-section {
+    display: flex;
+    flex-direction: column;
     background-color: var(--color-inside-background);
     padding: 1rem 2rem 2rem 2rem;
     margin: 0rem 1rem 2rem 1rem;

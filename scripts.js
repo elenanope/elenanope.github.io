@@ -1,10 +1,19 @@
-window.addEventListener("load", (event) => {
+window.addEventListener("load", () => {
     const headerIcon = document.querySelector('.header-icon');
     if (window.matchMedia('(hover: hover)').matches) {
         headerIcon.addEventListener("mouseenter", turnIcon);
         headerIcon.addEventListener("mouseleave", turnIcon);
     }
     headerIcon.addEventListener("click", turnIcon);//tanto en mobile como en pc se puede clickar
+});
+
+const docTitle = document.title;
+window.addEventListener("blur", () => {
+    document.title = "elenanope - come back here!"
+});
+
+window.addEventListener("focus", () => {
+    document.title = docTitle;
 });
 
 function showSidebar() {
@@ -29,6 +38,12 @@ function turnIcon() {
         inner.style.transform = 'rotateY(0deg)';
         didTurn = false;
     }
+}
+
+async function changeBlogDetail(detailId){
+    const blogDetail = document.getElementById('blog-detail');
+    const entry = await fetch(`./blog-entries/${detailId}.html`);
+    blogDetail.innerHTML = await entry.text();
 }
 
 const form = document.querySelector('.contact-form');

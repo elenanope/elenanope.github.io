@@ -6,14 +6,174 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>elenanope's portfolio</title>
     <link rel="stylesheet" href="./styles.css">
+    <style>
+        .blogs-tab h3,
+        .blogs-tab p {
+            line-height: 1rem;
+        }
+
+        #search-bar {
+
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 0;
+            padding-top: 0;
+            margin-block: 1rem 2rem;
+        }
+
+        #search-input {
+            padding: 0.5rem 1rem;
+            width: 90%;
+            border: none;
+
+            border-radius: 1rem;
+
+        }
+
+        #search-icon {
+            background-color: #444d60;
+            padding: 0.5rem;
+            border-radius: 2rem;
+            align-self: flex-end;
+        }
+
+        .entries-container {
+            /* en móvil solo modal al buscar 
+             si le das a enter o a la lupa se busca 
+             si clickas en alguna de las entries:
+                onclick cambia el contenido de la ventana principal
+                se marca con un color el blog-entry seleccionado*/
+        }
+
+        .blog-entry {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+        }
+
+        .blog-entry h3 {
+            text-decoration: none;
+            margin: 0;
+            font-size: medium;
+            text-wrap: balance;
+            width: 40%;
+            flex-shrink: 0;
+        }
+
+        .blog-entry p {
+            font-size: small;
+            text-wrap: balance;
+            width: 50%;
+            flex-shrink: 0;
+        }
+
+        .blogs-tab hr, .blog-header_line {
+            border: none;
+            margin-inline: auto;
+            width: 100%;
+            height: 2px;
+            background-color: var(--color-secondary);
+            border-radius: 1rem;
+        }
+
+        .blogs-tab hr {
+            margin-block: 1rem;
+        }
+
+        #blog-detail {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding-bottom: 1rem;
+        }
+
+        .blog-header {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: first baseline;
+            justify-content: space-between;
+        }
+
+        .blog-header span {
+            display: flex;
+            flex-direction: column;
+            align-items: first baseline;
+            justify-content: flex-start;
+        }
+
+        .blog-header h1{
+            margin-bottom: 0;
+        }
+
+        .blog-header h2{
+            font-size: medium;
+            color:#444d60;
+        }
+
+        .blog-header > p {
+            white-space: nowrap;
+        }
+
+        .blog-header_line{
+            margin-block: 0.5rem 2rem;
+        }
+
+
+
+        @media(min-width:800px) {
+            .side-tabs aside {
+                max-width: 35rem;
+            }
+
+            #blog-detail {
+                min-height: 30rem;
+            }
+        }
+    </style>
 </head>
 
 <body>
     <div class="container">
         <header id="header"></header>
-        <main>
-            <h1>site under construction</h1>
-        </main>
+        <div class="side-tabs">
+            <aside class="left-panel">
+                <section class="aside-section blogs-tab">
+                    <div id="search-bar">
+                        <input type="text" name="search-bar" id="search-input" placeholder="search any words">
+                        <img id="search-icon" src="./assets/icon_search.svg" width="20">
+                    </div>
+                    <section class="entries-container">
+                        <article onclick="changeBlogDetail('entry1')" class="blog-entry">
+                            <h3>AI and its uses</h3>
+                            <p>we all know about it</p>
+                        </article>
+                        <hr>
+                        <!--<article class="blog-entry">
+                            <h3>Finding good references</h3>
+                            <p>and not feel bad</p>
+                        </article>
+                        <hr>
+                        <article class="blog-entry">
+                            <h3>Search for inspiration</h3>
+                            <p>finding your light</p>
+                        </article>
+                        <hr>-->
+                    </section>
+                </section>
+            </aside>
+
+            <main class="right-panel">
+                <section id="blog-detail">
+                    <h1>choose a blog entry to start reading!</h1>
+                    <p>the text will be displayed here</p>
+                </section>
+            </main>
+        </div>
         <footer id="footer"></footer>
     </div>
     <script src="./headerFooter.js"></script>
