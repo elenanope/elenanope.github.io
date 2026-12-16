@@ -169,13 +169,21 @@
         }
 
         .blog-header_line {
-            margin-block: 0.5rem 2rem;
+            margin-block: 0.5rem 1rem;
+        }
+
+        .blog-body h2 {
+            margin-top: 1rem;
+        }
+
+        .blog-body img {
+            margin-block: 1rem;
+            width: 100%;
         }
 
         .invisible {
             display: none;
         }
-
 
         @media(min-width:800px) {
 
@@ -238,10 +246,10 @@
                     </div>
                     <section id="entries-container">
                         <p id="no-result" class="invisible">we couldn't find that!</p>
-                        <article onclick="changeBlogDetail('entry1')" class="blog-entry">
-                            <h3>AI and its uses</h3>
-                            <p>we all know about</p>
-                            <p class="invisible">ai artificial intelligence future dystopia</p>
+                        <article onclick="changeBlogDetail('entry-introduction')" class="blog-entry">
+                            <h3>welcome to my blog</h3>
+                            <p>(my first ever real website!)</p>
+                            <p class="invisible">blog website about introduction</p>
                             <hr>
                         </article>
                     </section>
