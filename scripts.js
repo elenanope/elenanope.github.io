@@ -47,31 +47,62 @@ async function changeBlogDetail(detailId) {
 }
 
 const searchInput = document.getElementById('search-input');
+const entriesContainer = document.getElementById('entries-container');
+const entries = [...entriesContainer.children].slice(1);
+const noResultText = document.getElementById('no-result');
+
+let areResults = true;
+
 if (searchInput != null) {
-    searchInput.onkeydown = function (e) {
+    searchInput.addEventListener("keydown", (e) => {
         var keyCode = e.code || e.key;
         if (keyCode == 'Enter') {
             searchEntries();
         }
-    };
+    });
+    searchInput.addEventListener("input", () => {
+        if (searchInput.value.trim() === "") {
+            activateEntries(true);
+            if (!noResultText.classList.contains("invisible")) {
+                noResultText.classList.add("invisible");
+                areResults = true;
+            }
+        }
+    });
+
+    //hacer que se checkee
+    if (window.matchMedia("(width <= 800px)").matches) {
+        activateEntries(false);
+
+        searchInput.addEventListener("focus", () => {
+            if (!areResults) {
+                noResultText.classList.remove("invisible");
+                return;
+            }
+            activateEntries(true);
+        });
+
+        searchInput.addEventListener("blur", () => {
+            activateEntries(false);
+            if (!noResultText.classList.contains("invisible")) {
+                areResults = false;
+                noResultText.classList.add("invisible");
+            }
+            else {
+                areResults = true;
+            }
+        });
+    }
 }
 
 function searchEntries() {
-    const textToSearch = searchInput.value.toLowerCase().trim();
+    const textToSearch = searchInput.value.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    //const textToSearch = searchInput.value.toLowerCase().trim();
+    const entriesText = entries.map((entryText) => entryText.textContent.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
 
-
-    const entriesContainer = document.getElementById('entries-container');//aqui se añadirán los artículos
-    const noResultText = document.getElementById('no-result');//aqui se añadirán los artículos
-    const entries = [...entriesContainer.children];
-    const entriesText = entries.map((entryText) => entryText.textContent.toLowerCase());
-    
     let isResult = false;
     if (textToSearch === "") {
-        for (const entry of entries) {
-            if (entry.classList.contains("invisible")) {
-                entry.classList.remove("invisible");
-            }
-        }
+        activateEntries(true);
 
         isResult = true;
     }
@@ -95,6 +126,21 @@ function searchEntries() {
     }
     else {
         noResultText.classList.add("invisible");
+    }
+}
+
+function activateEntries(activate) {
+    for (const entry of entries) {
+        if (!activate) {
+            if (!entry.classList.contains("invisible")) {
+                entry.classList.add("invisible");
+            }
+        }
+        else {
+            if (entry.classList.contains("invisible")) {
+                entry.classList.remove("invisible");
+            }
+        }
     }
 }
 

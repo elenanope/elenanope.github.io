@@ -38,7 +38,6 @@ main {
 }
 
 aside {
-    align-self: left;
     max-width: 80rem;
     width: auto;
     margin-block: 2rem;
