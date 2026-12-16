@@ -42,7 +42,7 @@ function turnIcon() {
 
 let windowSize = window.matchMedia("(width <= 800px)");
 let isMobile = windowSize.matches;
-let wasMobile = isMobile;
+let hasBeenMobile = false;
 windowSize.addEventListener("change", (e) => {
     isMobile = e.matches;
     checkSize();
@@ -53,14 +53,7 @@ async function changeBlogDetail(detailId) {
     const entry = await fetch(`./blog-entries/${detailId}.html`);
     blogDetail.innerHTML = await entry.text();
     if (isMobile) {
-        activateEntries(false);
-        if (!noResultText.classList.contains("invisible")) {
-            areResults = false;
-            noResultText.classList.add("invisible");
-        }
-        else {
-            areResults = true;
-        }
+        searchInput.blur();
     }
 }
 
@@ -90,10 +83,17 @@ if (searchInput != null) {
 
     checkSize();
 }
+
 function checkSize() {
     searchEntries();
-    if (isMobile) {
-        wasMobile = true;
+    if(isMobile && document.activeElement !== searchInput){
+        activateEntries(false);
+    }
+    
+    if (!hasBeenMobile && isMobile) {
+        hasBeenMobile = true;
+
+        activateEntries(false);
         searchInput.addEventListener("focus", () => {
             if (isMobile) {
                 if (!areResults) {
@@ -104,10 +104,12 @@ function checkSize() {
             }
         });
 
-        //arreglar: si le das a un elemento de entries, como es blur del search input, se cierra y no se abre
-        //poner quizá en blogs-tab como lo siguiente:
-        //const tab = document.querySelector('.blogs-tab');
-        //tab.addEventListener("blur", () => {
+        entriesContainer.addEventListener("pointerdown", (e) => {
+            if (isMobile && entries.some(entry => entry.contains(e.target))) {
+                e.preventDefault();
+            }
+        });
+
         searchInput.addEventListener("blur", () => {
             if (isMobile) {
                 activateEntries(false);
@@ -121,17 +123,9 @@ function checkSize() {
             }
         });
     }
-    else {
-        if (wasMobile) {
-            wasMobile = false;
-            searchInput.removeEventListener("focus");
-            searchInput.removeEventListener("blur");
-        }
-    }
 }
 function searchEntries() {
     const textToSearch = searchInput.value.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    //const textToSearch = searchInput.value.toLowerCase().trim();
     const entriesText = entries.map((entryText) => entryText.textContent.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
 
     let isResult = false;
