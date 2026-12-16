@@ -48,8 +48,8 @@ windowSize.addEventListener("change", (e) => {
     checkSize();
 });
 
+const blogDetail = document.getElementById('blog-detail');
 async function changeBlogDetail(detailId) {
-    const blogDetail = document.getElementById('blog-detail');
     const entry = await fetch(`./blog-entries/${detailId}.html`);
     blogDetail.innerHTML = await entry.text();
     if (isMobile) {
@@ -86,6 +86,17 @@ if (searchInput != null) {
 
 function checkSize() {
     searchEntries();
+    const helpMessage = "<p>to see the latest entries, select the search bar</p>";
+    if(isMobile){
+        if(!blogDetail.innerHTML.includes(helpMessage)){
+            blogDetail.innerHTML += helpMessage;
+        }
+    }
+    else{
+        if(blogDetail.innerHTML.includes(helpMessage)){
+            blogDetail.innerHTML = blogDetail.innerHTML.replace(helpMessage, '');
+        }
+    }
     if(isMobile && document.activeElement !== searchInput){
         activateEntries(false);
     }

@@ -91,8 +91,7 @@ nav {
 
 nav,
 #footer {
-    padding-inline: 1rem;
-    padding-block: 1rem;
+    padding: 0.5rem 1rem;
     background-color: var(--color-background);
     box-shadow: rgba(22, 14, 69, 0.2) 0px 16px 100px 16px;
 }
@@ -213,7 +212,6 @@ mark {
     box-shadow: 0px 0px 50px 2px rgba(0, 0, 0, 0.5);
 
     transition: transform 0.5s var(--spring-default), scale 0.5s var(--spring-default), box-shadow 0.3s ease;
-
 }
 
 .hideOnMobile {
@@ -361,7 +359,6 @@ mark {
     line-height: 1.5rem;
 }
 
-
 .sidebar {
     position: fixed;
     top: 0;
@@ -465,7 +462,6 @@ mark {
 }
 
 .contact-inputs {
-    /*fix size in very small screens*/
     font-size: medium;
     width: min(80%, 250px);
     height: 30px;
