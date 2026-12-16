@@ -40,10 +40,28 @@ function turnIcon() {
     }
 }
 
+let windowSize = window.matchMedia("(width <= 800px)");
+let isMobile = windowSize.matches;
+let wasMobile = isMobile;
+windowSize.addEventListener("change", (e) => {
+    isMobile = e.matches;
+    checkSize();
+});
+
 async function changeBlogDetail(detailId) {
     const blogDetail = document.getElementById('blog-detail');
     const entry = await fetch(`./blog-entries/${detailId}.html`);
     blogDetail.innerHTML = await entry.text();
+    if (isMobile) {
+        activateEntries(false);
+        if (!noResultText.classList.contains("invisible")) {
+            areResults = false;
+            noResultText.classList.add("invisible");
+        }
+        else {
+            areResults = true;
+        }
+    }
 }
 
 const searchInput = document.getElementById('search-input');
@@ -70,31 +88,47 @@ if (searchInput != null) {
         }
     });
 
-    //hacer que se checkee
-    if (window.matchMedia("(width <= 800px)").matches) {
-        activateEntries(false);
-
+    checkSize();
+}
+function checkSize() {
+    searchEntries();
+    if (isMobile) {
+        wasMobile = true;
         searchInput.addEventListener("focus", () => {
-            if (!areResults) {
-                noResultText.classList.remove("invisible");
-                return;
+            if (isMobile) {
+                if (!areResults) {
+                    noResultText.classList.remove("invisible");
+                    return;
+                }
+                activateEntries(true);
             }
-            activateEntries(true);
         });
 
+        //arreglar: si le das a un elemento de entries, como es blur del search input, se cierra y no se abre
+        //poner quizá en blogs-tab como lo siguiente:
+        //const tab = document.querySelector('.blogs-tab');
+        //tab.addEventListener("blur", () => {
         searchInput.addEventListener("blur", () => {
-            activateEntries(false);
-            if (!noResultText.classList.contains("invisible")) {
-                areResults = false;
-                noResultText.classList.add("invisible");
-            }
-            else {
-                areResults = true;
+            if (isMobile) {
+                activateEntries(false);
+                if (!noResultText.classList.contains("invisible")) {
+                    areResults = false;
+                    noResultText.classList.add("invisible");
+                }
+                else {
+                    areResults = true;
+                }
             }
         });
     }
+    else {
+        if (wasMobile) {
+            wasMobile = false;
+            searchInput.removeEventListener("focus");
+            searchInput.removeEventListener("blur");
+        }
+    }
 }
-
 function searchEntries() {
     const textToSearch = searchInput.value.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     //const textToSearch = searchInput.value.toLowerCase().trim();
