@@ -173,6 +173,10 @@
     margin-top: 1rem;
 }
 
+.blog-body p {
+    margin-top: 0.5rem;
+}
+
 .blog-body img {
     margin-block: 1rem;
     width: 100%;
