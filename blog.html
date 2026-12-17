@@ -5,19 +5,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>elenanope's portfolio</title>
-    <link rel="stylesheet" href="./styles.css">
+    <link rel="icon" href="./assets/favicon.ico">
+    <link rel="stylesheet" href="./styles/styles.css">
+    <link rel="stylesheet" href="./styles/blog-styles.css">
 </head>
 
 <body>
     <div class="container">
         <header id="header"></header>
-        <main>
-            <h1>site under construction</h1>
-        </main>
+        <div class="side-tabs">
+            <aside class="left-panel">
+                <section class="aside-section blogs-tab">
+                    <div id="search-bar">
+                        <input type="text" name="search-bar" id="search-input" placeholder="search any words">
+                        <img onclick="searchEntries()" id="search-icon" src="./assets/icon_search.svg" width="20">
+                    </div>
+                    <section id="entries-container">
+                        <p id="no-result" class="invisible">we couldn't find that!</p>
+                        <article onclick="changeBlogDetail('entry-introduction')" class="blog-entry">
+                            <h3>welcome to my blog</h3>
+                            <p>(my first ever real website!)</p>
+                            <p class="invisible">blog website about introduction</p>
+                            <hr>
+                        </article>
+                    </section>
+                </section>
+            </aside>
+
+            <main class="right-panel">
+                <section id="blog-detail">
+                    <h1>choose a blog entry to start reading!</h1>
+                    <p>the text will be displayed here</p>
+                </section>
+            </main>
+        </div>
         <footer id="footer"></footer>
     </div>
     <script src="./headerFooter.js"></script>
-    <script src="./scripts.js"></script>
+    <script src="./scripts/scripts.js"></script>
+    <script src="./scripts/blog-script.js"></script>
 </body>
 
 </html>

@@ -1,7 +1,22 @@
-## <center>elenanope.com</center>
-<center><img src="./assets/plantMascot.png"></center>
+# elenanope.com
+<img src="./assets/plantMascot.png">
+
 <br>
 
-<center>this is my first personal website, currently still <b> on development</b></center>
+this is my first personal website, currently still <b> on development</b>
 <br>
-<center>it will feature info about me, a blog, an arcade with games made by me (and lots more to come)!
+it will feature info about me, a blog, an arcade with games made by me (and lots more to come)!
+<hr>
+
+<!--## blog
+mimimi
+
+### features:
+mimi
+<hr>
+
+## contact
+mimimi
+
+### features:
+mimi-->

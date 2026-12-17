@@ -42,7 +42,6 @@ window.addEventListener('load', function () {
     </div>
     
     <div class="right-side">
-        <p>i need to create my mail</p>
         <p>this website and all my creations are made uniquely by me</p>
         <p>no GenAI was used in the making</p>
         <p>go make some art!</p>
