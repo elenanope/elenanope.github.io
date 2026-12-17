@@ -66,6 +66,14 @@
                 se marca con un color el blog-entry seleccionado*/
         }
 
+        @supports not selector(::-webkit-scrollbar) {
+            * {
+                scrollbar-color: rgba(68, 77, 96, 60%) #559388;
+                scrollbar-width: auto;
+                scroll-behavior: smooth;
+            }
+        }
+        
         #entries-container::-webkit-scrollbar {
             width: 1rem;
         }
@@ -84,7 +92,6 @@
 
         #entries-container::-webkit-scrollbar-thumb:hover {
             background-color: #444d60;
-            ;
         }
 
         .blog-entry {
