@@ -52,8 +52,6 @@
     max-height: 20rem;
     overflow-y: auto;
     padding-inline: 1rem;
-    /*onclick cambia el contenido de la ventana principal
-                se marca con un color el blog-entry seleccionado*/
 }
 
 @supports not selector(::-webkit-scrollbar) {
@@ -194,12 +192,6 @@
 
     .left-panel {
         margin-block: 0rem 2rem;
-    }
-
-    .side-tabs aside {
-        min-width: 18rem;
-        max-width: 35rem;
-        flex: 1 1 0;
     }
 
     .blogs-tab {
