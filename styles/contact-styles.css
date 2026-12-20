@@ -29,19 +29,39 @@
 .about-me ul {
     color: var(--color-background);
 }
+.about-frame{
+    position: relative;
+    width: 20cqi;
+    height: 20cqi;
+    margin: 2rem 0rem 0rem 1rem;
+}
 
-.about_main-image {
+.about_main-image, .about_shadow-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    max-width: 250px;
+    max-height: 250px;
+    width: 17cqi;
+    height: 17cqi;
     background-color: var(--color-tetrary);
-    width: 200px;
-    height: 200px;
     border-radius: 1rem;
     border: 6px solid var(--color-accent);
-    margin-top: 2rem;
-    transform: rotateY(180deg) rotateZ(13deg);
     scale: 0.9;
 
     transition: transform 0.5s ease-in;
 }
+
+ .about_shadow-image{
+    filter: grayscale(100%) brightness(0) opacity(0.3);
+    transform: rotateY(180deg) rotateZ(0deg) translateX(30px);
+    z-index: 1;
+ }
+
+ .about_main-image{
+    transform: rotateY(180deg) rotateZ(13deg);
+    z-index: 2;
+ }
 
 .about-header {
     display: flex;
@@ -166,7 +186,6 @@
     width: min(80%, 300px);
     justify-self: center;
     justify-content: start;
-    /*align-items: center;*/
     padding: 2rem;
     border-radius: 1.5rem;
     background-color: var(--color-tetrary);
@@ -273,14 +292,9 @@
         flex-direction: row;
     }
 
-    .about_main-image:hover {
-        transform: translateX(-30px) rotateY(180deg) rotateZ(0);
-    }
-
     .soup-element:hover {
         scale: 1.15;
         translate: 0 -2.1cqi;
-        /*transform: translateX(0);*/
     }
 
     .soup-element:hover img {

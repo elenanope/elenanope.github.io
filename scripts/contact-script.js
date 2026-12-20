@@ -1,3 +1,29 @@
+let aboutImage = null;
+window.addEventListener("load", () => {
+    aboutImage = document.querySelector('.about_main-image');
+    aboutImage.addEventListener("mouseenter", () => {
+        if (window.matchMedia("(width > 800px)").matches) { fixImage(); }
+    });
+    aboutImage.addEventListener("mouseleave",  () => {
+        if (window.matchMedia("(width > 800px)").matches) { fixImage(); }
+    });
+    aboutImage.addEventListener("click",  () => {
+        if (window.matchMedia("(width <= 800px)").matches) { fixImage(); }
+    });
+});
+
+
+let isFixed = false;
+function fixImage() {
+    if (!isFixed) {
+        aboutImage.style.transform = 'translateX(-30px) rotateY(180deg) rotateZ(0deg)';
+        isFixed = true;
+    }
+    else {
+        aboutImage.style.transform = 'translateX(0px) rotateY(180deg) rotateZ(13deg)';
+        isFixed = false;
+    }
+}
 
 const form = document.querySelector('.contact-form');
 if (form != null) {

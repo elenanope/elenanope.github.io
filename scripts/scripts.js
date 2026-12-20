@@ -1,10 +1,15 @@
 window.addEventListener("load", () => {
     const headerIcon = document.querySelector('.header-icon');
-    if (window.matchMedia('(hover: hover)').matches) {
-        headerIcon.addEventListener("mouseenter", turnIcon);
-        headerIcon.addEventListener("mouseleave", turnIcon);
-    }
-    headerIcon.addEventListener("click", turnIcon);//tanto en mobile como en pc se puede clickar
+    headerIcon.addEventListener("mouseenter", () => {
+        if (window.matchMedia("(width > 800px)").matches) { turnIcon(); }
+    });
+    headerIcon.addEventListener("mouseleave", () => {
+        if (window.matchMedia("(width > 800px)").matches) { turnIcon(); }
+    });
+
+    headerIcon.addEventListener("click", () => {
+        if (window.matchMedia("(width <= 800px)").matches) { turnIcon(); }
+    });
 });
 
 const docTitle = document.title;
