@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Soup";
+  src: url("../assets/fonts/ConcertOne-Regular.ttf") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-kerning: 0.1rem;
+  font-display: swap;
+}
 .about-me {
     display: flex;
     flex-direction: column;
@@ -21,7 +29,7 @@
     color: var(--color-background);
 }
 
-.about-me img {
+.about_main-image {
     background-color: var(--color-tetrary);
     width: 200px;
     height: 200px;
@@ -36,6 +44,73 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+}
+
+.soup{
+    display: grid;
+}
+
+.soup-container {
+    grid-row: 1;
+    grid-column: 1;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-self: center;
+    flex-wrap: wrap;
+    width: 450px;
+    margin-top: 7rem;
+}
+.soup-element:nth-child(1n)  { transform:rotate(-4deg) translateY(7px) translateX(-11px);  }
+.soup-element:nth-child(2n) { transform:rotate(4deg) translateY(-7px) translateX(6px); }
+.soup-element:nth-child(3n) { transform:rotate(2deg) translateY(12px) translateX(12px); }
+.soup-element:nth-child(4n) { transform:rotate(-2deg) translateY(-8px); }
+.soup-element:nth-child(5n) { transform:rotate(-6deg) translateY(3px) translateX(3px);  }
+.soup-element:nth-child(6n) { transform:rotate(6deg) translateY(-14px);  }
+.soup-element:nth-child(7n) { transform:rotate(9deg) translateX(-32px); }
+.soup-element:nth-child(8n) { transform:rotate(-8deg) translateY(-10px); }
+.soup-element:nth-child(14n) { transform:rotate(-9deg) translateX(14px) translateY(-5px); }
+.soup-element:nth-child(18n) { transform:rotate(-9deg) translateX(22px) translateY(-5px); }
+
+.soup-element {
+    display: flex;
+    flex-direction: column;
+    width: 70px;
+    height: 70px;
+    z-index: 1;
+    align-items: center;
+    justify-content: space-around;
+        color: var(--color-accent);
+
+    transition: transform 2s var(--spring-default), scale 1s var(--spring-default),  translate 2s var(--spring-default), background-color 0.1s ease-in;
+}
+
+.soup-element img {
+    width: 30px;
+    height: 30px;
+    filter:  contrast(300%) brightness(0.3) opacity(0.3) sepia(100%);
+    justify-content: center;
+    
+    transition: filter 0.5s ease-in;
+}
+
+.soup-element p {
+    margin-bottom: 0;
+    font-size: medium;
+    line-height: 1rem;
+    visibility: hidden;
+    opacity: 0;
+    font-family: "Soup";
+    text-transform: uppercase;
+    
+    transition: visibility 0s, opacity 0.5s linear;
+}
+
+.soup_image {
+    width: 100%;
+    position: relative;
+    margin-top: -430px;
+    z-index: 0;
 }
 
 .contact-container {
@@ -152,6 +227,19 @@
 
     .about-header {
         flex-direction: row;
+    }
+
+    .soup-element:hover {
+        scale: 1.15;
+        translate: 0 -15px;
+        /*transform: translateX(0);*/
+    }
+    .soup-element:hover   img {
+    filter: contrast(100%) brightness(1) opacity(1) sepia(70%) drop-shadow( 0px 0px 3px rgba(0,0,0,0.7));
+    }
+    .soup-element:hover   p {
+        visibility:visible;
+        opacity: 1;
     }
 
     .contact-container {
