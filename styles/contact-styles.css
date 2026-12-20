@@ -1,11 +1,12 @@
 @font-face {
-  font-family: "Soup";
-  src: url("../assets/fonts/ConcertOne-Regular.ttf") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-kerning: 0.1rem;
-  font-display: swap;
+    font-family: "Soup";
+    src: url("../assets/fonts/ConcertOne-Regular.ttf") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-kerning: 0.1rem;
+    font-display: swap;
 }
+
 .about-me {
     display: flex;
     flex-direction: column;
@@ -38,6 +39,8 @@
     margin-top: 2rem;
     transform: rotateY(180deg) rotateZ(13deg);
     scale: 0.9;
+
+    transition: transform 0.5s ease-in;
 }
 
 .about-header {
@@ -46,70 +49,111 @@
     justify-content: space-between;
 }
 
-.soup{
-    display: grid;
+.soup-element:nth-child(1n) {
+    transform: rotate(-8deg) translateY(-0.4cqi) translateX(0.4cqi);
 }
 
+.soup-element:nth-child(2n) {
+    transform: rotate(4deg) translateY(-1cqi) translateX(0.9cqi);
+}
+
+.soup-element:nth-child(3n) {
+    transform: rotate(6deg) translateY(1.3cqi) translateX(1.3cqi);
+}
+
+.soup-element:nth-child(4n) {
+    transform: rotate(-2deg) translateY(-1.1cqi);
+}
+
+.soup-element:nth-child(5n) {
+    transform: rotate(-6deg) translateY(0.6cqi) translateX(0.4cqi);
+}
+
+.soup-element:nth-child(6n) {
+    transform: rotate(6deg) translateY(2cqi);
+}
+
+.soup-element:nth-child(7n) {
+    transform: rotate(9deg) translateX(-2cqi);
+}
+
+.soup-element:nth-child(8n) {
+    transform: rotate(-8deg) translateY(-1.4cqi);
+}
+
+.soup-element:nth-child(12n) {
+    transform: rotate(-9deg) translateX(2.4cqi) translateY(-0.3cqi);
+}
+
+.soup-element:nth-child(14n) {
+    transform: rotate(-9deg) translateX(2cqi) translateY(-0.7cqi);
+}
+
+.soup-element:nth-child(18n) {
+    transform: rotate(-9deg) translateX(1.1cqi) translateY(-0.7cqi);
+}
+
+.soup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    container-type: inline-size;
+}
+
+.soup_image,
 .soup-container {
     grid-row: 1;
     grid-column: 1;
+}
+
+.soup-container {
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-self: center;
+    justify-self: center;
     flex-wrap: wrap;
-    width: 450px;
-    margin-top: 7rem;
+    width: 54cqi;
+    margin-top: 4cqi;
 }
-.soup-element:nth-child(1n)  { transform:rotate(-4deg) translateY(7px) translateX(-11px);  }
-.soup-element:nth-child(2n) { transform:rotate(4deg) translateY(-7px) translateX(6px); }
-.soup-element:nth-child(3n) { transform:rotate(2deg) translateY(12px) translateX(12px); }
-.soup-element:nth-child(4n) { transform:rotate(-2deg) translateY(-8px); }
-.soup-element:nth-child(5n) { transform:rotate(-6deg) translateY(3px) translateX(3px);  }
-.soup-element:nth-child(6n) { transform:rotate(6deg) translateY(-14px);  }
-.soup-element:nth-child(7n) { transform:rotate(9deg) translateX(-32px); }
-.soup-element:nth-child(8n) { transform:rotate(-8deg) translateY(-10px); }
-.soup-element:nth-child(14n) { transform:rotate(-9deg) translateX(14px) translateY(-5px); }
-.soup-element:nth-child(18n) { transform:rotate(-9deg) translateX(22px) translateY(-5px); }
 
 .soup-element {
     display: flex;
     flex-direction: column;
-    width: 70px;
-    height: 70px;
+    width: 8cqi;
+    height: 8cqi;
     z-index: 1;
     align-items: center;
     justify-content: space-around;
-        color: var(--color-accent);
+    color: var(--color-accent);
 
-    transition: transform 2s var(--spring-default), scale 1s var(--spring-default),  translate 2s var(--spring-default), background-color 0.1s ease-in;
+    transition: transform 2s var(--spring-default), scale 1s var(--spring-default), translate 2s var(--spring-default), background-color 0.1s ease-in;
 }
 
 .soup-element img {
-    width: 30px;
-    height: 30px;
-    filter:  contrast(300%) brightness(0.3) opacity(0.3) sepia(100%);
+    width: 3.6cqi;
+    height: 3.6cqi;
+    filter: contrast(300%) brightness(0.3) opacity(0.4) sepia(100%);
     justify-content: center;
-    
+
     transition: filter 0.5s ease-in;
 }
 
 .soup-element p {
     margin-bottom: 0;
-    font-size: medium;
-    line-height: 1rem;
+    font-size: 2cqi;
+    line-height: 2.3cqi;
     visibility: hidden;
     opacity: 0;
     font-family: "Soup";
     text-transform: uppercase;
-    
+
     transition: visibility 0s, opacity 0.5s linear;
 }
 
 .soup_image {
-    width: 100%;
-    position: relative;
-    margin-top: -430px;
+    width: 110%;
+    justify-self: center;
     z-index: 0;
 }
 
@@ -229,16 +273,22 @@
         flex-direction: row;
     }
 
+    .about_main-image:hover {
+        transform: translateX(-30px) rotateY(180deg) rotateZ(0);
+    }
+
     .soup-element:hover {
         scale: 1.15;
-        translate: 0 -15px;
+        translate: 0 -2.1cqi;
         /*transform: translateX(0);*/
     }
-    .soup-element:hover   img {
-    filter: contrast(100%) brightness(1) opacity(1) sepia(70%) drop-shadow( 0px 0px 3px rgba(0,0,0,0.7));
+
+    .soup-element:hover img {
+        filter: contrast(200%) brightness(1) opacity(1) sepia(70%) drop-shadow(0px 0px 3px rgba(180, 128, 18, 0.7));
     }
-    .soup-element:hover   p {
-        visibility:visible;
+
+    .soup-element:hover p {
+        visibility: visible;
         opacity: 1;
     }
 
