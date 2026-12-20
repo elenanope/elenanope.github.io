@@ -1,17 +1,24 @@
 let aboutImage = null;
+let soupElements = null;
 window.addEventListener("load", () => {
     aboutImage = document.querySelector('.about_main-image');
     aboutImage.addEventListener("mouseenter", () => {
         if (window.matchMedia("(width > 800px)").matches) { fixImage(); }
     });
-    aboutImage.addEventListener("mouseleave",  () => {
+    aboutImage.addEventListener("mouseleave", () => {
         if (window.matchMedia("(width > 800px)").matches) { fixImage(); }
     });
-    aboutImage.addEventListener("click",  () => {
+    aboutImage.addEventListener("click", () => {
         if (window.matchMedia("(width <= 800px)").matches) { fixImage(); }
     });
-});
 
+    soupElements = [...document.querySelector('.soup-container').children];
+    for (let i = 0; i < soupElements.length; i++) {
+        soupElements[i].addEventListener("click", (event) => {
+            if (window.matchMedia("(width <= 800px)").matches) { seeIcon(event.currentTarget); }
+        });
+    }
+});
 
 let isFixed = false;
 function fixImage() {
@@ -23,6 +30,20 @@ function fixImage() {
         aboutImage.style.transform = 'translateX(0px) rotateY(180deg) rotateZ(13deg)';
         isFixed = false;
     }
+}
+
+//similar code in blog-script: optimize!
+let contactWindowSize = window.matchMedia("(width <= 800px)");
+contactWindowSize.addEventListener("change", (e) => {
+    if (!e.matches) {
+        seeIcon(null);
+    }
+});
+
+function seeIcon(clickedElement) {
+    soupElements.forEach(el => {
+        el.classList.toggle('active', el === clickedElement);
+    });
 }
 
 const form = document.querySelector('.contact-form');

@@ -170,6 +170,19 @@
 
     transition: visibility 0s, opacity 0.5s linear;
 }
+.soup-element.active {
+        scale: 1.15;
+        translate: 0 -2.1cqi;
+    }
+
+    .soup-element.active img {
+        filter: contrast(200%) brightness(1) opacity(1) sepia(70%) drop-shadow(0px 0px 3px rgba(180, 128, 18, 0.7));
+    }
+
+    .soup-element.active p {
+        visibility: visible;
+        opacity: 1;
+    }
 
 .soup_image {
     width: 110%;
