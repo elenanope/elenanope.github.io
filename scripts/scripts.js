@@ -21,13 +21,9 @@ window.addEventListener("focus", () => {
     document.title = docTitle;
 });
 
-function showSidebar() {
+function showSidebar(on) {
     const sidebar = document.querySelector('.sidebar');
-    sidebar.style.display = 'flex';
-}
-function hideSidebar() {
-    const sidebar = document.querySelector('.sidebar');
-    sidebar.style.display = 'none';
+    sidebar.style.display = on?'flex':'none';
 }
 
 let didTurn = false;

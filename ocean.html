@@ -14,10 +14,17 @@
     <div class="container">
         <header id="header"></header>
         <main>
-            <h1>site under construction</h1>
-            <div id="create-fish_panel">
+            <div id="ocean_header">
+                <h1>there aren't enough fish in the sea...</h1>
+                    <h2>add your own!</h2>
+                    <img onclick="showFishPanel(true)" id="open-fish-modal" src="./assets/icon_close.svg" alt="close menu button" width=35>
+                
+            </div>
+            <div id="ocean"></div>
+            <dialog id="create-fish_panel">
                 <form class="ocean-inputs" id="fish-form">
-                    <img onclick="" id="close-fish-modal" src="./assets/icon_close.svg" alt="close menu button" width=35>
+                    <img onclick="showFishPanel(false)" id="close-fish-modal" src="./assets/icon_close.svg" alt="close menu button"
+                        width=35>
                     <h2>customize your fish!</h2>
                     <input type="text" name="fish-name" placeholder="name your fish" class="ocean-inputs" required
                         id="fish-name">
@@ -32,8 +39,9 @@
                         <img src="./assets/fish-skins/eye-1.png" class="fish-part">
                     </div>
                     <div id="fish-buttons">
-                        <button value="before"> < </button>
-                        <button value="after"> > </button>
+                        <button value="before">
+                            < </button>
+                                <button value="after"> > </button>
                     </div>
                     <div id="fish-options_buttons">
                         <div>
@@ -43,7 +51,7 @@
                         <button type="submit" class="fish-options disabled_button">swim!</button>
                     </div>
                 </form>
-            </div>
+            </dialog>
         </main>
         <footer id="footer"></footer>
     </div>
