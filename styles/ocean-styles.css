@@ -1,0 +1,84 @@
+#create-fish_panel {
+    position: absolute;
+    top: 4rem;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    padding: 2rem 3rem;
+    width: 30rem;
+    background-color: var(--color-accent);
+    border-radius: 2rem;
+}
+
+#close-fish-modal{
+    position: absolute;
+    right: 2rem;
+}
+
+#fish-buttons {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-inline: auto;
+    bottom: 12rem;
+    width: 20rem;
+}
+
+#fish-buttons button {
+    padding: 0.8rem 1rem;
+    border-style: none;
+    border-radius: 2rem;
+    font-size: x-large;
+    color: var(--color-inside-background);
+    background-color: var(--color-tertiary);
+}
+
+#fish-instructions {
+    margin-bottom: 1.5rem;
+    color: var(--color-inside-background);
+}
+
+#fish-name {
+    padding: 0.7rem 1rem;
+    margin-block: 1.5rem;
+    border-radius: 2rem;
+    border-style: none;
+}
+
+.fish-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 90%;
+    background-color: var(--color-inside-background);
+    border-radius: 2rem;
+    margin-top: 1rem;justify-self: center;
+}
+
+.fish-part {
+    grid-row: 1;
+    grid-column: 1;
+    justify-self: center;
+    width: 20cqi;
+}
+
+#fish-options_buttons{
+    display: flex;
+    justify-content: space-between;
+}
+
+#fish-options_buttons > button {
+    background-color: var(--color-secondary);
+    color: var(--color-inside-background);
+}
+
+.fish-options{
+    padding: 0.8rem 1rem;
+    border-style: none;
+    border-radius: 18px;
+    font-family: var(--font-title);
+    font-size: large;
+}
+
+.disabled_button{
+    filter: opacity(0.7);
+}

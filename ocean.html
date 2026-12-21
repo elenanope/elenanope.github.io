@@ -7,6 +7,7 @@
     <title>elenanope's portfolio</title>
     <link rel="icon" href="./assets/favicon.ico">
     <link rel="stylesheet" href="./styles/styles.css">
+    <link rel="stylesheet" href="./styles/ocean-styles.css">
 </head>
 
 <body>
@@ -14,11 +15,42 @@
         <header id="header"></header>
         <main>
             <h1>site under construction</h1>
+            <div id="create-fish_panel">
+                <form class="ocean-inputs" id="fish-form">
+                    <img onclick="" id="close-fish-modal" src="./assets/icon_close.svg" alt="close menu button" width=35>
+                    <h2>customize your fish!</h2>
+                    <input type="text" name="fish-name" placeholder="name your fish" class="ocean-inputs" required
+                        id="fish-name">
+                    <div class="cf-turnstile" data-sitekey="0x4AAAAAAG6dNf2FGTsJfyKa"
+                        data-appearance="interaction-only">
+                    </div>
+                    <p id="fish-instructions"> select your fish body:</p>
+
+                    <div class="fish-container">
+                        <img src="./assets/fish-skins/body-1.png" class="fish-part">
+                        <img src="./assets/fish-skins/tail-1.png" class="fish-part">
+                        <img src="./assets/fish-skins/eye-1.png" class="fish-part">
+                    </div>
+                    <div id="fish-buttons">
+                        <button value="before"> < </button>
+                        <button value="after"> > </button>
+                    </div>
+                    <div id="fish-options_buttons">
+                        <div>
+                            <button class="fish-options disabled_button">previous</button>
+                            <button class="fish-options">next</button>
+                        </div>
+                        <button type="submit" class="fish-options disabled_button">swim!</button>
+                    </div>
+                </form>
+            </div>
         </main>
         <footer id="footer"></footer>
     </div>
     <script src="./headerFooter.js"></script>
     <script src="./scripts/scripts.js"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script type="module" src="./scripts/ocean-script.js"></script>
 </body>
 
 </html>
